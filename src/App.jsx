@@ -1,7 +1,7 @@
 import React from "react";
+import TaskerDashboardComponent from "./components/TaskerDashboardComponent";
 
 const App = () => {
-  return <h1 className="text-3xl font-bold">Hello world!</h1>;
+  return <TaskerDashboardComponent></TaskerDashboardComponent>;
 };
-
 export default App;
