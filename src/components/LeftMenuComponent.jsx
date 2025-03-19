@@ -5,22 +5,26 @@ import tasks from "../assets/tasks.svg";
 import account from "../assets/account.svg";
 import messages from "../assets/messages.svg";
 import { Flex, Menu } from "antd";
+import { useNavigate } from "react-router-dom";
 
 const items = [
   {
     key: "1",
     icon: dashboard,
     label: "Dashboard",
+    path: "/",
   },
   {
     key: "2",
     icon: alljobs,
     label: "All Jobs",
+    path: "/alljobs",
   },
   {
     key: "3",
     icon: tasks,
     label: "Tasks",
+    path: "/tasks",
   },
   {
     key: "4",
@@ -35,6 +39,16 @@ const items = [
 ];
 
 const LeftMenuComponent = () => {
+  const navigate = useNavigate();
+
+  function onClick(e) {
+    const key = e.key;
+    const clickedItem = items.filter((item) => {
+      return item.key === key;
+    });
+    navigate(clickedItem[0].path);
+  }
+
   return (
     <Menu
       mode="inline"
@@ -42,6 +56,7 @@ const LeftMenuComponent = () => {
         width: 208,
         color: "#FFFFFF",
       }}
+      onClick={onClick}
     >
       {items.map((item) => (
         <Menu.Item key={item.key} className="h-40">

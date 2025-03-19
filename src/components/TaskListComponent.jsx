@@ -50,7 +50,6 @@ const columns = [
     dataIndex: "status",
     width: 150,
     render: (status) => {
-      console.log("record = " + JSON.stringify(status));
       if (status === "Success") {
         return (
           <Flex vertical={false} gap="small">

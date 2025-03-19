@@ -1,13 +1,14 @@
 import { Flex } from "antd";
-import LogoBrandComponent from "./LogoBrandComponent";
-import LeftMenuComponent from "./LeftMenuComponent";
-import TaskStatisticComponent from "./TaskStatisticComponent";
-import MilestoneComponent from "./MilestoneComponent";
-import InboxListComponent from "./InboxListComponent";
-import AllJobsListComponent from "./AllJobsListComponent";
-import TaskListComponent from "./TaskListComponent";
+import React from "react";
+import LogoBrandComponent from "../components/LogoBrandComponent";
+import LeftMenuComponent from "../components/LeftMenuComponent";
+import TaskStatisticComponent from "../components/TaskStatisticComponent";
+import AllJobsListComponent from "../components/AllJobsListComponent";
+import TaskListComponent from "../components/TaskListComponent";
+import MilestoneComponent from "../components/MilestoneComponent";
+import InboxListComponent from "../components/InboxListComponent";
 
-const TaskerDashboardComponent = () => {
+const Dashboard = () => {
   return (
     <Flex vertical={true}>
       <LogoBrandComponent />
@@ -33,4 +34,5 @@ const TaskerDashboardComponent = () => {
     </Flex>
   );
 };
-export default TaskerDashboardComponent;
+
+export default Dashboard;
