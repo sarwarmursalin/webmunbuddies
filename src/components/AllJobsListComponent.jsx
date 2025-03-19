@@ -1,4 +1,6 @@
 import { Avatar, Flex, List } from "antd";
+import divider from "../assets/divider.svg";
+import dotmore from "../assets/dotmore.svg";
 
 // const data = [
 //   { title: "Raxor_Den", description: "Thank you! Great Service." },
@@ -12,25 +14,37 @@ const data = [
     description:
       "Ant Design, a design language for background applications, is refined by Ant UED Team.",
     budget: "500$",
+    paymentType: "Fixed Term",
   },
   {
     title: "Looking for technician",
     description:
       "Ant Design, a design language for background applications, is refined by Ant UED Team.",
     budget: "1500$",
+    paymentType: "Fixed Term",
   },
   {
     title: "Looking for plumber",
     description:
       "Ant Design, a design language for background applications, is refined by Ant UED Team.",
     budget: "25$/hr",
+    paymentType: "Hourly",
   },
 ];
 
 const AllJobsListComponent = () => {
   return (
-    <Flex vertical={true} style={{ width: 800, margin: 20 }}>
-      <div style={{ padding: 10, background: "white", fontWeight: "bold" }}>
+    <Flex vertical={true} style={{ width: 1000, margin: 20 }}>
+      <div
+        style={{
+          paddingTop: 20,
+          paddingBottom: 20,
+          paddingLeft: 10,
+          paddingRight: 10,
+          background: "white",
+          fontWeight: "bold",
+        }}
+      >
         All jobs that best matches your skills
       </div>
       <div style={{ height: 2, background: "#f8f8f8" }}></div>
@@ -46,17 +60,33 @@ const AllJobsListComponent = () => {
                   src={`https://api.dicebear.com/7.x/miniavs/svg?seed=${index}`}
                 />
               }
-              title={<a href="https://ant.design">{item.title}</a>}
+              title={
+                <a
+                  style={{ fontWeight: "bold", fontSize: 16 }}
+                  href="https://ant.design"
+                >
+                  {item.title}
+                </a>
+              }
               description={
                 <Flex vertical={true}>
                   <div>{item.description}</div>
-                  <div>{"Budget: " + item.budget}</div>
+                  <div style={{ fontSize: 16, marginTop: 5 }}>
+                    {"Budget: " + item.budget}
+                  </div>
                 </Flex>
               }
             />
-            <div style={{ marginRight: 10 }}>
-              <a>Reply</a>
-            </div>
+            <Flex style={{ marginRight: 10 }} align="center" vertical={false}>
+              <div style={{ marginRight: 10 }}>{item.paymentType}</div>
+              <img style={{ marginRight: 10 }} src={divider}></img>
+              <a style={{ marginRight: 10 }}>Message</a>
+              <img style={{ marginRight: 10 }} src={divider}></img>
+              <a style={{ marginRight: 10 }}>Details</a>
+              <a>
+                <img style={{ marginRight: 10 }} src={dotmore}></img>
+              </a>
+            </Flex>
           </List.Item>
         )}
       />

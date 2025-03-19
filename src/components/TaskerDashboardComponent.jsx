@@ -5,6 +5,7 @@ import TaskStatisticComponent from "./TaskStatisticComponent";
 import MilestoneComponent from "./MilestoneComponent";
 import InboxListComponent from "./InboxListComponent";
 import AllJobsListComponent from "./AllJobsListComponent";
+import TaskListComponent from "./TaskListComponent";
 
 const TaskerDashboardComponent = () => {
   return (
@@ -20,7 +21,7 @@ const TaskerDashboardComponent = () => {
           <Flex vertical={false}>
             <Flex vertical={true}>
               <AllJobsListComponent></AllJobsListComponent>
-              <div>Task list</div>
+              <TaskListComponent></TaskListComponent>
             </Flex>
             <Flex vertical={true}>
               <MilestoneComponent></MilestoneComponent>
