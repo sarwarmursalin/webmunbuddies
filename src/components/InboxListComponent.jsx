@@ -1,5 +1,4 @@
-import { Avatar, Flex, List, Skeleton } from "antd";
-import { useState } from "react";
+import { Avatar, Flex, List } from "antd";
 
 // const data = [
 //   { title: "Raxor_Den", description: "Thank you! Great Service." },

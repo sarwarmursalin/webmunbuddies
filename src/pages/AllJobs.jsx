@@ -8,18 +8,9 @@ const AllJobs = () => {
   return (
     <Flex vertical={true}>
       <LogoBrandComponent />
-      <Flex
-        vertical={false}
-        style={{ width: "100%", height: "100%", background: "#f8f8f8" }}
-      >
+      <Flex vertical={false} style={{ background: "#f8f8f8" }}>
         <LeftMenuComponent />
-        <Flex vertical={true} style={{ width: "100%" }}>
-          <Flex vertical={false}>
-            <Flex vertical={true}>
-              <AllJobsListComponent></AllJobsListComponent>
-            </Flex>
-          </Flex>
-        </Flex>
+        <AllJobsListComponent></AllJobsListComponent>
       </Flex>
     </Flex>
   );

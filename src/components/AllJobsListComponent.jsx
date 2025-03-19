@@ -34,7 +34,7 @@ const data = [
 
 const AllJobsListComponent = () => {
   return (
-    <Flex vertical={true} style={{ width: 1000, margin: 20 }}>
+    <Flex vertical={true} style={{ margin: 20 }}>
       <div
         style={{
           paddingTop: 20,
