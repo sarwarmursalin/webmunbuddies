@@ -1,5 +1,5 @@
 import { Flex } from "antd";
-import logo from "../assets/logo.svg";
+import logo from "/logo.svg";
 
 const LogoBrandComponent = () => {
   return (

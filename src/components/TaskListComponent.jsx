@@ -29,7 +29,7 @@ const TaskListComponent = () => {
   const navigate = useNavigate();
 
   function handleTitleClick(record) {
-    navigate("/taskdetails");
+    navigate("/progress");
   }
 
   const columns = [

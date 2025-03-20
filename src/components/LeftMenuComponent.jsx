@@ -30,6 +30,7 @@ const items = [
     key: "4",
     icon: account,
     label: "Account",
+    path: "/profile",
   },
   {
     key: "5",
