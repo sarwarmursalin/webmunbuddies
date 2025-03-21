@@ -1,12 +1,10 @@
 import { Avatar, Flex, List } from "antd";
 import divider from "../assets/divider.svg";
 import dotmore from "../assets/dotmore.svg";
-
-// const data = [
-//   { title: "Raxor_Den", description: "Thank you! Great Service." },
-//   { title: "John_wells007", description: "When should i get update?" },
-//   { title: "Dusty_098", description: "Hi, Are you there?" },
-// ];
+import { useEffect } from "react";
+import replacePlaceholderOfUrl from "../data/UrlEditor";
+import { service_base_url } from "../data/ServerConstant";
+import { getAPI } from "../data/DataProvider";
 
 const data = [
   {
@@ -33,6 +31,19 @@ const data = [
 ];
 
 const AllJobsListComponent = () => {
+  const token = ""; //useSelector((state) => state.auth.token);
+  const abortController = new AbortController();
+
+  useEffect(() => {
+    const replacedUrl = replacePlaceholderOfUrl(
+      service_base_url + "getMatchingJobs?taskerId=" + 1
+    );
+    getAPI(replacedUrl, token, abortController).then((data) => {
+      console.log("Response received = " + JSON.stringify(data.data));
+      //processNLoadData(data.data, expressions, dispatch, variableValues, fnc);
+    });
+  }, []);
+
   return (
     <Flex vertical={true} style={{ width: "100%", margin: 20 }}>
       <div
