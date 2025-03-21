@@ -4,6 +4,7 @@ export const service_port = 8080;
 export const api_gateway_domain = "localhost";
 export const api_gateway_port = service_port;
 
+// http://localhost:8080/servermunbuddies/
 export const service_base_url =
   "http://" +
   api_gateway_domain +
