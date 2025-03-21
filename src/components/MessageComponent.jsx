@@ -1,6 +1,7 @@
 import { UploadOutlined } from "@ant-design/icons";
 import { Avatar, Button, Flex, Input, List, Typography, Upload } from "antd";
 import { runes } from "runes2";
+import ConversationListComponent from "./ConversationListComponent";
 
 const { Text } = Typography;
 const { TextArea } = Input;
@@ -85,15 +86,15 @@ const MessageComponent = () => {
           background: "white",
           paddingTop: 20,
           paddingBottom: 20,
-          paddingLeft: 10,
-          paddingRight: 10,
+          paddingLeft: 20,
+          paddingRight: 20,
         }}
       >
         <Flex vertical={false} align="center" justify="space-between">
           <Text style={{ fontWeight: "bold" }}>Raxor_Den</Text>
         </Flex>
         <div style={{ height: 2 }}></div>
-        <div style={{ marginTop: 20 }}>Conversation List</div>
+        <ConversationListComponent></ConversationListComponent>
         <TextArea
           placeholder="Write a message"
           style={{ marginTop: 20 }}
