@@ -1,21 +1,20 @@
-import { ArrowLeftOutlined, UploadOutlined } from "@ant-design/icons";
+import { InboxOutlined } from "@ant-design/icons";
 import {
-  Avatar,
   Button,
   Flex,
   Image,
   Input,
-  List,
   Progress,
+  Rate,
   Timeline,
   Typography,
-  Upload,
 } from "antd";
 import { runes } from "runes2";
 import React from "react";
 import tick_notfilled from "../assets/tick_notfilled.svg";
 import tick_filled from "../assets/tick_filled.svg";
-import ConversationListComponent from "./ConversationListComponent";
+import rightarrow from "../assets/rightarrow.svg";
+import Dragger from "antd/es/upload/Dragger";
 
 const { Text } = Typography;
 const { TextArea } = Input;
@@ -142,7 +141,7 @@ const ProgressComponent = () => {
       <Flex
         vertical={true}
         style={{
-          width: "200%",
+          width: "250%",
           marginLeft: 20,
           background: "white",
           paddingTop: 20,
@@ -153,9 +152,73 @@ const ProgressComponent = () => {
       >
         <Flex vertical={true}>
           <Text style={{ fontWeight: "bold" }}>Update task status</Text>
+          <Flex vertical={false} style={{ width: "100%", marginTop: 20 }}>
+            <Flex
+              vertical={false}
+              style={{ width: "100%" }}
+              justify="center"
+              align="center"
+            >
+              <img src={tick_filled} style={{ marginRight: 5 }} />
+              Task started
+            </Flex>
+            <img src={rightarrow} />
+            <Flex
+              vertical={false}
+              style={{ width: "100%" }}
+              justify="center"
+              align="center"
+            >
+              <img src={tick_filled} style={{ marginRight: 5 }} />
+              Task submitted
+            </Flex>
+            <img src={rightarrow} />
+            <Flex
+              vertical={false}
+              style={{ width: "100%" }}
+              justify="center"
+              align="center"
+            >
+              <img src={tick_filled} style={{ marginRight: 5 }} />
+              Finish approved
+            </Flex>
+            <img src={rightarrow} />
+            <Flex
+              vertical={false}
+              style={{ width: "100%" }}
+              justify="center"
+              align="center"
+            >
+              <img src={tick_filled} style={{ marginRight: 5 }} />
+              Payment on hold
+            </Flex>
+            <img src={rightarrow} />
+            <Flex
+              vertical={false}
+              style={{ width: "100%" }}
+              justify="center"
+              align="center"
+            >
+              <img src={tick_filled} style={{ marginRight: 5 }} />
+              Task completed
+            </Flex>
+          </Flex>
+          <Progress
+            strokeLinecap="butt"
+            type="line"
+            percent={20}
+            size={{ height: 2 }}
+            style={{ marginTop: 10 }}
+          />
+          <Button style={{ width: 200, marginTop: 10 }} type="primary">
+            Mark Task as complete
+          </Button>
+          <Flex vertical={false} style={{ marginTop: 10 }}>
+            <Text>Give tasker a review: </Text>
+            <Rate style={{ marginLeft: 5 }} allowHalf defaultValue={2.5} />
+          </Flex>
         </Flex>
         <div style={{ height: 2 }}></div>
-        <ConversationListComponent></ConversationListComponent>
         <TextArea
           placeholder="Write a message"
           style={{ marginTop: 20 }}
@@ -167,17 +230,24 @@ const ProgressComponent = () => {
               runes(txt).slice(0, max).join(""),
           }}
           autoSize={{
-            minRows: 3,
+            minRows: 5,
             maxRows: 10,
           }}
         ></TextArea>
-        <Upload>
-          <Button icon={<UploadOutlined />} style={{ marginTop: 20 }}>
-            Click to Upload
-          </Button>
-        </Upload>
-        <Button type="primary" style={{ marginTop: 20, width: "100%" }}>
-          Send
+        <Dragger style={{ marginTop: 40 }}>
+          <p className="ant-upload-drag-icon">
+            <InboxOutlined />
+          </p>
+          <p className="ant-upload-text">
+            Click or drag file to this area to upload
+          </p>
+          <p className="ant-upload-hint">
+            Support for a single or bulk upload. Strictly prohibited from
+            uploading company data or other banned files.
+          </p>
+        </Dragger>
+        <Button type="primary" style={{ marginTop: 60, width: "100%" }}>
+          Update
         </Button>
       </Flex>
     </Flex>
