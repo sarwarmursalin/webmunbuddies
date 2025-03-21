@@ -38,6 +38,12 @@ const items = [
     label: "Messages",
     path: "/messages",
   },
+  {
+    key: "6",
+    icon: messages,
+    label: "Progress",
+    path: "/progress",
+  },
 ];
 
 const LeftMenuComponent = () => {

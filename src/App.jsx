@@ -24,6 +24,7 @@ const App = () => {
         <Route path="/progress" element={<ProgressPage></ProgressPage>}></Route>
         <Route path="/profile" element={<ProfilePage></ProfilePage>}></Route>
         <Route path="/messages" element={<MessagePage></MessagePage>}></Route>
+        <Route path="/progress" element={<ProgressPage></ProgressPage>}></Route>
       </Routes>
     </div>
   );
