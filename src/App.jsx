@@ -7,6 +7,7 @@ import Login from "./pages/Login";
 import TaskDetails from "./pages/TaskDetails";
 import ProgressPage from "./pages/ProgressPage";
 import ProfilePage from "./pages/ProfilePage";
+import MessagePage from "./pages/MessagePage";
 
 const App = () => {
   return (
@@ -22,6 +23,7 @@ const App = () => {
         ></Route>
         <Route path="/progress" element={<ProgressPage></ProgressPage>}></Route>
         <Route path="/profile" element={<ProfilePage></ProfilePage>}></Route>
+        <Route path="/messages" element={<MessagePage></MessagePage>}></Route>
       </Routes>
     </div>
   );

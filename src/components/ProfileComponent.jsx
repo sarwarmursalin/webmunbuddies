@@ -69,7 +69,7 @@ const ProfileComponent = () => {
           background: "white",
         }}
       >
-        <div style={{ fontWeight: "bold" }}>Profile</div>
+        <Text style={{ fontWeight: "bold" }}>Profile</Text>
         <a href="#" onClick={onEditProfileClicked}>
           Edit profile
         </a>

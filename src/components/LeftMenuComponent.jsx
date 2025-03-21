@@ -36,6 +36,7 @@ const items = [
     key: "5",
     icon: messages,
     label: "Messages",
+    path: "/messages",
   },
 ];
 
