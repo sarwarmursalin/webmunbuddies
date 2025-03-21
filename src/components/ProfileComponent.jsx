@@ -99,8 +99,8 @@ const ProfileComponent = () => {
           autoComplete="off"
           colon={false}
         >
-          <Flex vertical={false} style={{ marginTop: 50 }} gap="large">
-            <Flex vertical={true}>
+          <Flex vertical={false} style={{ marginTop: 50 }}>
+            <Flex vertical={true} style={{ width: "100%" }}>
               <Form.Item
                 name="firstname"
                 rules={[
@@ -109,7 +109,6 @@ const ProfileComponent = () => {
                     message: "Please input first name",
                   },
                 ]}
-                style={{ width: 500 }}
               >
                 <Text>First Name</Text>
                 <Input />
@@ -122,7 +121,6 @@ const ProfileComponent = () => {
                     message: "Please input phone number",
                   },
                 ]}
-                style={{ width: 500 }}
               >
                 <Text>Phone number</Text>
                 <Input />
@@ -135,7 +133,6 @@ const ProfileComponent = () => {
                     message: "Please input address",
                   },
                 ]}
-                style={{ width: 500 }}
               >
                 <Text>Address</Text>
                 <Input />
@@ -148,7 +145,6 @@ const ProfileComponent = () => {
                     message: "Please input phone number",
                   },
                 ]}
-                style={{ width: 500 }}
               >
                 <Flex vertical={true}>
                   <Text style={{ fontWeight: "bold" }}>My availability</Text>
@@ -189,7 +185,7 @@ const ProfileComponent = () => {
                 </Flex>
               </Form.Item>
             </Flex>
-            <Flex vertical={true}>
+            <Flex vertical={true} style={{ width: "100%", marginLeft: 80 }}>
               <Form.Item
                 name="lastname"
                 rules={[
@@ -198,7 +194,6 @@ const ProfileComponent = () => {
                     message: "Please input last name",
                   },
                 ]}
-                style={{ width: 500 }}
               >
                 <Text>Last Name</Text>
                 <Input />
@@ -211,7 +206,6 @@ const ProfileComponent = () => {
                     message: "Please input email",
                   },
                 ]}
-                style={{ width: 500 }}
               >
                 <Text>Email</Text>
                 <Input />
@@ -224,7 +218,6 @@ const ProfileComponent = () => {
                     message: "Please input hourly rate",
                   },
                 ]}
-                style={{ width: 500 }}
               >
                 <Text>Hourly rate</Text>
                 <Input />
@@ -237,7 +230,6 @@ const ProfileComponent = () => {
                     message: "Please input service to add",
                   },
                 ]}
-                style={{ width: 500 }}
               >
                 <Flex vertical={true}>
                   <Text style={{ fontWeight: "bold" }}>Add your service</Text>
