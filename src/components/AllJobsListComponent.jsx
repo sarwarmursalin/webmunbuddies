@@ -11,21 +11,21 @@ const initialData = [
     description:
       "Ant Design, a design language for background applications, is refined by Ant UED Team.",
     budget: "500$",
-    paymentType: "Fixed Term",
+    budgetType: "Fixed Term",
   },
   {
     title: "Looking for technician",
     description:
       "Ant Design, a design language for background applications, is refined by Ant UED Team.",
     budget: "1500$",
-    paymentType: "Fixed Term",
+    budgetType: "Fixed Term",
   },
   {
     title: "Looking for plumber",
     description:
       "Ant Design, a design language for background applications, is refined by Ant UED Team.",
     budget: "25$/hr",
-    paymentType: "Hourly",
+    budgetType: "Hourly",
   },
 ];
 
@@ -40,8 +40,7 @@ const AllJobsListComponent = () => {
     getAPI(replacedUrl, token, abortController)
       .then((data) => {
         console.log("Response received = " + JSON.stringify(data.data));
-        //setData(data.data.matches);
-        //processNLoadData(data.data, expressions, dispatch, variableValues, fnc);
+        setData(data.data.matches);
       })
       .catch((error) => {
         console.log("Error received = " + error);
@@ -70,7 +69,7 @@ const AllJobsListComponent = () => {
           // onChange: (page) => {
           //   console.log(page);
           // },
-          pageSize: 1,
+          pageSize: 3,
         }}
         renderItem={(item, index) => (
           <List.Item style={{ background: "white" }}>
@@ -81,25 +80,18 @@ const AllJobsListComponent = () => {
                   src={`https://api.dicebear.com/7.x/miniavs/svg?seed=${index}`}
                 />
               }
-              title={
-                <a
-                  style={{ fontWeight: "bold", fontSize: 16 }}
-                  href="https://ant.design"
-                >
-                  {item.title}
-                </a>
-              }
+              title={<div style={{ fontSize: 16 }}>{item.title}</div>}
               description={
                 <Flex vertical={true}>
-                  <div>{item.description}</div>
-                  <div style={{ fontSize: 16, marginTop: 5 }}>
+                  <div style={{ fontSize: 13 }}>{item.description}</div>
+                  <div style={{ fontSize: 13, marginTop: 5 }}>
                     {"Budget: " + item.budget}
                   </div>
                 </Flex>
               }
             />
             <Flex style={{ marginRight: 10 }} align="center" vertical={false}>
-              <div style={{ marginRight: 10 }}>{item.paymentType}</div>
+              <div style={{ marginRight: 10 }}>{item.budgetType}</div>
               <img style={{ marginRight: 10 }} src={divider}></img>
               <a style={{ marginRight: 10 }}>Message</a>
               <img style={{ marginRight: 10 }} src={divider}></img>
