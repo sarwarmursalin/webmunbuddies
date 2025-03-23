@@ -1,1 +1,4 @@
 @import "tailwindcss";
+.viewed {
+  background-color: #cbdff0;
+}

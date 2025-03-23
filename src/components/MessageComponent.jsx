@@ -1,5 +1,6 @@
 import { UploadOutlined } from "@ant-design/icons";
-import { Avatar, Button, Flex, Input, List, Typography, Upload } from "antd";
+import { Avatar, Button, Flex, Input, Table, Typography, Upload } from "antd";
+import { createStyles } from "antd-style";
 import { runes } from "runes2";
 import ConversationListComponent from "./ConversationListComponent";
 import { communication_url } from "../data/ServerConstant";
@@ -9,6 +10,24 @@ import { dateFormats, formatDate } from "../utils/dateFormatHandler";
 
 const { Text } = Typography;
 const { TextArea } = Input;
+
+const useStyle = createStyles(({ css, token }) => {
+  const { antCls } = token;
+  return {
+    customTable: css`
+      ${antCls}-table {
+        ${antCls}-table-container {
+          ${antCls}-table-body,
+          ${antCls}-table-content {
+            scrollbar-width: thin;
+            scrollbar-color: #eaeaea transparent;
+            scrollbar-gutter: stable;
+          }
+        }
+      }
+    `,
+  };
+});
 
 const initialData = [
   {
@@ -30,6 +49,43 @@ const MessageComponent = () => {
   const abortController = new AbortController();
   const [data, setData] = useState(initialData);
 
+  const { styles } = useStyle();
+
+  const columns = [
+    {
+      title: "Inbox",
+      render: (value, item, index) => {
+        return (
+          <Flex vertical={false}>
+            <Avatar
+              src={`https://api.dicebear.com/7.x/miniavs/svg?seed=${index}`}
+            />
+            <Flex
+              vertical={false}
+              style={{ width: "100%" }}
+              align="center"
+              justify="space-between"
+            >
+              <Flex vertical={true}>
+                <Text style={{ fontWeight: "bold", fontSize: 14 }}>
+                  {item.senderName}
+                </Text>
+                <Text style={{ fontSize: 13 }}>{item.message}</Text>
+                <Text style={{ fontSize: 11 }}>
+                  {formatDate(
+                    item.messageTime,
+                    dateFormats.ddMMMyyyy_mon_HHmmss
+                  )}
+                </Text>
+              </Flex>
+              <a style={{ marginRight: 10, fontSize: 14 }}>Reply</a>
+            </Flex>
+          </Flex>
+        );
+      },
+    },
+  ];
+
   useEffect(() => {
     const replacedUrl =
       communication_url +
@@ -50,6 +106,10 @@ const MessageComponent = () => {
       });
   }, []);
 
+  function listRowClicked(record, rowIndex) {
+    console.log("Clicked on " + JSON.stringify(record));
+  }
+
   return (
     <Flex vertical={false} style={{ width: "100%", margin: 20 }}>
       <Flex vertical={true} style={{ width: "100%" }}>
@@ -68,48 +128,21 @@ const MessageComponent = () => {
           <div style={{ fontWeight: "bold" }}>Inbox</div>
         </Flex>
         <div style={{ height: 2, background: "#f8f8f8" }}></div>
-        <List
-          itemLayout="horizontal"
+        <Table
+          bordered={true}
+          showHeader={false}
+          columns={columns}
           dataSource={data}
-          renderItem={(item, index) => (
-            <List.Item style={{ background: "white" }}>
-              <List.Item.Meta
-                style={{
-                  paddingLeft: 24,
-                  paddingRight: 24,
-                  paddingTop: 16,
-                  paddingBottom: 16,
-                }}
-                avatar={
-                  <Avatar
-                    src={`https://api.dicebear.com/7.x/miniavs/svg?seed=${index}`}
-                  />
-                }
-                title={
-                  <a
-                    style={{ fontWeight: "bold", fontSize: 14 }}
-                    href="https://ant.design"
-                  >
-                    {item.senderName}
-                  </a>
-                }
-                description={
-                  <Flex vertical={true}>
-                    <Text style={{ fontSize: 13 }}>{item.message}</Text>
-                    <Text style={{ fontSize: 11 }}>
-                      {formatDate(
-                        item.messageTime,
-                        dateFormats.ddMMMyyyy_mon_HHmmss
-                      )}
-                    </Text>
-                  </Flex>
-                }
-              />
-              <Flex style={{ marginRight: 10 }} align="center" vertical={false}>
-                <a style={{ marginRight: 10, fontSize: 14 }}>Reply</a>
-              </Flex>
-            </List.Item>
-          )}
+          pagination={false}
+          rowHoverable={false}
+          rowClassName={(record, index) => (record.viewed ? "viewed" : "")}
+          onRow={(record, rowIndex) => {
+            return {
+              onClick: (event) => {
+                listRowClicked(record, rowIndex);
+              },
+            };
+          }}
         />
       </Flex>
       <Flex
