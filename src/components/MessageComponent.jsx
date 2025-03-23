@@ -48,6 +48,10 @@ const MessageComponent = () => {
   const token = ""; //useSelector((state) => state.auth.token);
   const abortController = new AbortController();
   const [data, setData] = useState(initialData);
+  const [selectedConversation, setSelectedConversation] = useState({});
+  const [conversationData, setConversationData] = useState([]);
+  const [conversationLoading, setConversationLoading] = useState(false);
+  const myUserId = 1;
 
   const { styles } = useStyle();
 
@@ -90,7 +94,7 @@ const MessageComponent = () => {
     const replacedUrl =
       communication_url +
       "getConversation?userId=" +
-      1 +
+      myUserId +
       "&offset=" +
       0 +
       "&count=" +
@@ -107,7 +111,27 @@ const MessageComponent = () => {
   }, []);
 
   function listRowClicked(record, rowIndex) {
+    setSelectedConversation(record);
     console.log("Clicked on " + JSON.stringify(record));
+    const replacedUrl =
+      communication_url +
+      "getConversationOfServiceRequest?serviceRequestId=" +
+      record.serviceRequestId +
+      "&offset=" +
+      0 +
+      "&count=" +
+      100;
+
+    setConversationLoading(true);
+    getAPI(replacedUrl, token, abortController)
+      .then((data) => {
+        console.log("Response received = " + JSON.stringify(data.data));
+        setConversationLoading(false);
+        setConversationData(data.data.conversationList);
+      })
+      .catch((error) => {
+        console.log("Error received = " + error);
+      });
   }
 
   return (
@@ -158,10 +182,16 @@ const MessageComponent = () => {
         }}
       >
         <Flex vertical={false} align="center" justify="space-between">
-          <Text style={{ fontWeight: "bold" }}>Raxor_Den</Text>
+          <Text style={{ fontWeight: "bold" }}>
+            {selectedConversation.serviceRequestTitle}
+          </Text>
         </Flex>
         <div style={{ height: 2 }}></div>
-        <ConversationListComponent></ConversationListComponent>
+        <ConversationListComponent
+          conversationData={conversationData}
+          myUserId={myUserId}
+          loading={conversationLoading}
+        ></ConversationListComponent>
         <TextArea
           placeholder="Write a message"
           style={{ marginTop: 20 }}
