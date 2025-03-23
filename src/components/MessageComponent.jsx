@@ -2,26 +2,54 @@ import { UploadOutlined } from "@ant-design/icons";
 import { Avatar, Button, Flex, Input, List, Typography, Upload } from "antd";
 import { runes } from "runes2";
 import ConversationListComponent from "./ConversationListComponent";
+import { communication_url } from "../data/ServerConstant";
+import { useEffect, useState } from "react";
+import { getAPI } from "../data/DataProvider";
+import { dateFormats, formatDate } from "../utils/dateFormatHandler";
 
 const { Text } = Typography;
 const { TextArea } = Input;
 
-const data = [
+const initialData = [
   {
-    title: "Raxor_Den",
-    description: "Thank you! Great Service.",
+    senderName: "Raxor_Den",
+    message: "Thank you! Great Service.",
   },
   {
-    title: "John_wells007",
-    description: "When should i get update?",
+    senderName: "John_wells007",
+    message: "When should i get update?",
   },
   {
-    title: "Dusty_098",
-    description: "Hi, Are you there?",
+    senderName: "Dusty_098",
+    message: "Hi, Are you there?",
   },
 ];
 
 const MessageComponent = () => {
+  const token = ""; //useSelector((state) => state.auth.token);
+  const abortController = new AbortController();
+  const [data, setData] = useState(initialData);
+
+  useEffect(() => {
+    const replacedUrl =
+      communication_url +
+      "getConversation?userId=" +
+      1 +
+      "&offset=" +
+      0 +
+      "&count=" +
+      100;
+
+    getAPI(replacedUrl, token, abortController)
+      .then((data) => {
+        console.log("Response received = " + JSON.stringify(data.data));
+        setData(data.data.conversationList);
+      })
+      .catch((error) => {
+        console.log("Error received = " + error);
+      });
+  }, []);
+
   return (
     <Flex vertical={false} style={{ width: "100%", margin: 20 }}>
       <Flex vertical={true} style={{ width: "100%" }}>
@@ -62,12 +90,18 @@ const MessageComponent = () => {
                     style={{ fontWeight: "bold", fontSize: 14 }}
                     href="https://ant.design"
                   >
-                    {item.title}
+                    {item.senderName}
                   </a>
                 }
                 description={
                   <Flex vertical={true}>
-                    <Text style={{ fontSize: 13 }}>{item.description}</Text>
+                    <Text style={{ fontSize: 13 }}>{item.message}</Text>
+                    <Text style={{ fontSize: 11 }}>
+                      {formatDate(
+                        item.messageTime,
+                        dateFormats.ddMMMyyyy_mon_HHmmss
+                      )}
+                    </Text>
                   </Flex>
                 }
               />

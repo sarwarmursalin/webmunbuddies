@@ -9,6 +9,7 @@ export const dateFormats = {
   DDMMYYYY_dash: "DD-MM-YYYY",
   YYYYMMDD_dash: "YYYY-MM-DD",
   ddMMMyyyy_mon: "DD-MMM-YYYY",
+  ddMMMyyyy_mon_HHmmss: "DD-MMM-YYYY HH:mm:ss",
   YYYYMMDDHHMMSS_dash: "YYYY-MM-DDTHH:mm:ss",
   hhMMA: "hh:mm A",
   ISO: "ISO",

@@ -16,3 +16,6 @@ export const service_base_url =
 
 export const auth_url =
   "http://" + api_gateway_domain + ":" + api_gateway_port + "/auth";
+
+export const communication_url =
+  "http://" + api_gateway_domain + ":" + 8090 + "/communication" + "/";
