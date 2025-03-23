@@ -2,6 +2,8 @@ import { Button, Flex, Form, Input, Typography } from "antd";
 import React from "react";
 import divider from "../assets/divider.svg";
 import login_bg from "../assets/login_bg.png";
+import { auth_url } from "../data/ServerConstant";
+import { postAPI } from "../data/DataProvider";
 
 const { Title, Text } = Typography;
 
@@ -13,8 +15,28 @@ const login_bg_style = {
 };
 
 const Login = () => {
-  const onFinish = (values) => {
-    console.log("Success:", values);
+  const abortController = new AbortController();
+  const [form] = Form.useForm();
+
+  const onSubmitSend = (values) => {
+    console.log("send login = " + JSON.stringify(values));
+
+    const replacedUrl = auth_url + "login";
+
+    const requestBody = {
+      userName: values.email,
+      password: values.password,
+    };
+
+    postAPI(replacedUrl, requestBody, undefined, abortController)
+      .then((data) => {
+        console.log("Response received = " + JSON.stringify(data.data));
+        form.resetFields();
+        //loadConversation(selectedConversation);
+      })
+      .catch((error) => {
+        console.log("Error received = " + error);
+      });
   };
   const onFinishFailed = (errorInfo) => {
     console.log("Failed:", errorInfo);
@@ -39,59 +61,44 @@ const Login = () => {
         <Title level={2} style={{ marginBottom: 40 }}>
           Log In to MUN Buddies
         </Title>
-        <Form
-          name="basic"
-          wrapperCol={{
-            span: 24,
-          }}
-          initialValues={{
-            remember: true,
-          }}
-          onFinish={onFinish}
-          onFinishFailed={onFinishFailed}
-          autoComplete="off"
-          colon={false}
-        >
+        <Form onFinish={onSubmitSend} form={form}>
+          <Flex vertical={false} align="center" style={{ marginBottom: 5 }}>
+            <Text style={{ color: "red" }}>*&nbsp;</Text>
+            <Text>Email Address/ Username</Text>
+          </Flex>
           <Form.Item
-            name="username"
+            name="email"
             rules={[
               {
                 required: true,
-                message: "Please input your Email Address/ Username!",
+                message: "Please input your email address",
               },
             ]}
-            style={{ width: 400 }}
           >
-            <Flex vertical={false}>
-              <Text style={{ color: "red", marginBottom: 5 }}>*&nbsp;</Text>
-              <Text>Email Address/ Username</Text>
-            </Flex>
-            <Input />
+            <Input style={{ width: 400 }} autoComplete="off"></Input>
           </Form.Item>
-
+          <Flex vertical={false} align="center" style={{ marginBottom: 5 }}>
+            <Text style={{ color: "red" }}>*&nbsp;</Text>
+            <Text>Password</Text>
+          </Flex>
           <Form.Item
             name="password"
             rules={[
               {
                 required: true,
-                message: "Please input your password!",
+                message: "Please input your email address",
               },
             ]}
-            style={{ width: 400 }}
           >
-            <Flex vertical={false}>
-              <Text style={{ color: "red", marginBottom: 5 }}>*&nbsp;</Text>
-              <Text>Password</Text>
-            </Flex>
-            <Input.Password />
+            <Input.Password
+              style={{ width: 400 }}
+              autoComplete="off"
+            ></Input.Password>
           </Form.Item>
-
-          <Form.Item label={null} style={{ width: 400 }}>
-            <Flex justify="center">
-              <Button type="primary" htmlType="submit">
-                Log in
-              </Button>
-            </Flex>
+          <Form.Item label={null}>
+            <Button type="primary" style={{ width: "100%" }} htmlType="submit">
+              Login
+            </Button>
           </Form.Item>
         </Form>
         <Flex vertical={false} align="center" style={{ marginTop: 10 }}>
