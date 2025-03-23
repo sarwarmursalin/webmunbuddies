@@ -3,11 +3,30 @@ import { Button, Flex, Image, Typography } from "antd";
 import one from "../assets/1.png";
 import two from "../assets/2.png";
 import three from "../assets/3.png";
-import React from "react";
+import React, { useEffect } from "react";
+import { service_base_url } from "../data/ServerConstant";
+import { getAPI } from "../data/DataProvider";
 
 const { Title, Text } = Typography;
 
 const TaskDetailsComponent = () => {
+  const token = ""; //useSelector((state) => state.auth.token);
+  const abortController = new AbortController();
+
+  useEffect(() => {
+    const replacedUrl = service_base_url + "getServiceRequestDetails?id=" + 1;
+
+    getAPI(replacedUrl, token, abortController)
+      .then((data) => {
+        console.log("Response received = " + JSON.stringify(data.data));
+        setData(data.data.matches);
+      })
+      .catch((error) => {
+        console.log("Error received = " + error);
+      });
+  }, []);
+
+
   return (
     <Flex vertical={true}>
       <Flex

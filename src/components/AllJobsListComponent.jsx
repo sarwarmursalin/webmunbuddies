@@ -4,6 +4,7 @@ import dotmore from "../assets/dotmore.svg";
 import { useEffect, useState } from "react";
 import { service_base_url } from "../data/ServerConstant";
 import { getAPI } from "../data/DataProvider";
+import { useNavigate } from 'react-router-dom'; // Import useNavigate
 
 const initialData = [
   {
@@ -33,6 +34,7 @@ const AllJobsListComponent = () => {
   const token = ""; //useSelector((state) => state.auth.token);
   const abortController = new AbortController();
   const [data, setData] = useState(initialData);
+  const navigate = useNavigate(); // Get the navigate function
 
   useEffect(() => {
     const replacedUrl = service_base_url + "getMatchingJobs?taskerId=" + 1;
@@ -74,7 +76,7 @@ const AllJobsListComponent = () => {
         renderItem={(item, index) => (
           <List.Item style={{ background: "white" }}>
             <List.Item.Meta
-              style={{ paddingLeft: 10 }}
+              style={{ paddingLeft: 10, paddingRight: 10 }}
               avatar={
                 <Avatar
                   src={`https://api.dicebear.com/7.x/miniavs/svg?seed=${index}`}
@@ -95,7 +97,8 @@ const AllJobsListComponent = () => {
               <img style={{ marginRight: 10 }} src={divider}></img>
               <a style={{ marginRight: 10 }}>Message</a>
               <img style={{ marginRight: 10 }} src={divider}></img>
-              <a style={{ marginRight: 10 }}>Details</a>
+              {/* Use navigate to go to the route for details */}
+              <a style={{ marginRight: 10 }} onClick={() => navigate(`/taskdetails/${item.id}`)}> Details</a>
               <a>
                 <img style={{ marginRight: 10 }} src={dotmore}></img>
               </a>
