@@ -3,32 +3,32 @@ import { Button, Flex, Image, Typography } from "antd";
 import one from "../assets/1.png";
 import two from "../assets/2.png";
 import three from "../assets/3.png";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { service_base_url } from "../data/ServerConstant";
 import { getAPI } from "../data/DataProvider";
 import { useNavigate, useParams } from "react-router-dom";
+import { AppContext } from "../context/AppContext";
 
 // Initial placeholder data
-  const initialData = {
-    id: 1,
-    title: "Looking for welder",
-    description:
-      "Ant Design, a design language for background applications, is refined by Ant UED Team.",
-    budget: "$500",
-    budgetType: "Fixed Term",
-    duration: "Less than 1 month",
-    location: "135 Ennis Avenue",
-    skillsRequired: "Welding, Time management, Heavy Duty",
-    images: [one, two, three], // Default images
-  };
+const initialData = {
+  id: 1,
+  title: "Looking for welder",
+  description:
+    "Ant Design, a design language for background applications, is refined by Ant UED Team.",
+  budget: "$500",
+  budgetType: "Fixed Term",
+  duration: "Less than 1 month",
+  location: "135 Ennis Avenue",
+  skillsRequired: "Welding, Time management, Heavy Duty",
+  images: [one, two, three], // Default images
+};
 
 const { Title, Text } = Typography;
 
 const TaskDetailsComponent = () => {
-
   const navigate = useNavigate(); // Get the navigate function
   const { id } = useParams(); // Extract the `id` from the URL
-  const token = ""; //useSelector((state) => state.auth.token);
+  const { token } = useContext(AppContext);
   const abortController = new AbortController();
   const [data, setData] = useState(initialData); // State to hold job details
 
@@ -39,29 +39,27 @@ const TaskDetailsComponent = () => {
         console.log("Response received = " + JSON.stringify(data.data));
         // setData(data.data.matches);
 
-// Transform the API response into the expected structure
-const transformedData = {
-  id: data.data.id,
-  title: data.data.details || "No Title", // Use "details" as the title
-  description: data.data.details || "No Description", // Use "details" as the description
-  budget: data.data.budget || "$0", // Default budget
-  budgetType: data.data.budgetType || "Fixed Term", // Default budget type
-  duration: data.data.duration || "N/A", // Default duration
-  location: data.data.location || "N/A", // Default location
-  skillsRequired: data.data.skillsRequired || "N/A", // Default skills
-  images: data.data.imageList || [one, two, three], // Default images
-};
+        // Transform the API response into the expected structure
+        const transformedData = {
+          id: data.data.id,
+          title: data.data.details || "No Title", // Use "details" as the title
+          description: data.data.details || "No Description", // Use "details" as the description
+          budget: data.data.budget || "$0", // Default budget
+          budgetType: data.data.budgetType || "Fixed Term", // Default budget type
+          duration: data.data.duration || "N/A", // Default duration
+          location: data.data.location || "N/A", // Default location
+          skillsRequired: data.data.skillsRequired || "N/A", // Default skills
+          images: data.data.imageList || [one, two, three], // Default images
+        };
 
-// Update the state with the transformed data
-setData(transformedData);
-
+        // Update the state with the transformed data
+        setData(transformedData);
       })
       .catch((error) => {
         console.log("Error received = " + error);
       });
   }, [id]);
 
-  
   return (
     <Flex vertical={true}>
       <Flex
@@ -75,13 +73,13 @@ setData(transformedData);
         }}
       >
         <Flex vertical={false} justify="center" align="center">
-        {/* Add onClick to navigate back or redirect to home */}
-        <ArrowLeftOutlined
+          {/* Add onClick to navigate back or redirect to home */}
+          <ArrowLeftOutlined
             style={{ cursor: "pointer" }}
             onClick={() => navigate(-1)} // Call the back navigation handler
           />
           <Text style={{ fontWeight: "bold", fontSize: 20, marginLeft: 10 }}>
-          {data.title} 
+            {data.title}
           </Text>
           <Text style={{ marginLeft: 10 }}>{data.budgetType}</Text>
         </Flex>
@@ -94,9 +92,7 @@ setData(transformedData);
         <Text style={{ fontWeight: "bold", fontSize: 20 }}>
           Job Description
         </Text>
-        <Text style={{ marginTop: 20 }}>
-        {data.description}
-        </Text>
+        <Text style={{ marginTop: 20 }}>{data.description}</Text>
         <Flex
           vertical={false}
           justify="space-between"

@@ -12,13 +12,15 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 const Dashboard = () => {
-  const { token } = useContext(AppContext);
+  const { token, loggedInUser } = useContext(AppContext);
   const navigate = useNavigate();
 
   useEffect(() => {
     console.log("token in dashboard = " + token);
     if (token === undefined) {
       navigate("/login");
+    } else {
+      console.log("loggedInUser = ", loggedInUser.current);
     }
   }, []);
 

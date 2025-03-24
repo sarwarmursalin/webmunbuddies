@@ -1,10 +1,11 @@
 import { Avatar, Flex, List } from "antd";
 import divider from "../assets/divider.svg";
 import dotmore from "../assets/dotmore.svg";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { service_base_url } from "../data/ServerConstant";
 import { getAPI } from "../data/DataProvider";
-import { useNavigate } from 'react-router-dom'; // Import useNavigate
+import { useNavigate } from "react-router-dom"; // Import useNavigate
+import { AppContext } from "../context/AppContext";
 
 const initialData = [
   {
@@ -31,7 +32,7 @@ const initialData = [
 ];
 
 const AllJobsListComponent = () => {
-  const token = ""; //useSelector((state) => state.auth.token);
+  const { token } = useContext(AppContext);
   const abortController = new AbortController();
   const [data, setData] = useState(initialData);
   const navigate = useNavigate(); // Get the navigate function
@@ -95,10 +96,22 @@ const AllJobsListComponent = () => {
             <Flex style={{ marginRight: 10 }} align="center" vertical={false}>
               <div style={{ marginRight: 10 }}>{item.budgetType}</div>
               <img style={{ marginRight: 10 }} src={divider}></img>
-              <a style={{ marginRight: 10 }}onClick={() => navigate(`/messages`)}> Message</a>
+              <a
+                style={{ marginRight: 10 }}
+                onClick={() => navigate(`/messages`)}
+              >
+                {" "}
+                Message
+              </a>
               <img style={{ marginRight: 10 }} src={divider}></img>
               {/* Use navigate to go to the route for details */}
-              <a style={{ marginRight: 10 }} onClick={() => navigate(`/taskdetails/${item.id}`)}> Details</a>
+              <a
+                style={{ marginRight: 10 }}
+                onClick={() => navigate(`/taskdetails/${item.id}`)}
+              >
+                {" "}
+                Details
+              </a>
               <a>
                 <img style={{ marginRight: 10 }} src={dotmore}></img>
               </a>

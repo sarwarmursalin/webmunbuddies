@@ -12,7 +12,7 @@ export const service_base_url =
   "http://" +
   api_gateway_domain +
   ":" +
-  api_gateway_port +
+  service_port +
   "/" +
   service_name +
   "/";

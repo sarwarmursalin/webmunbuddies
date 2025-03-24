@@ -2,8 +2,8 @@ import { Button, Flex, Form, Input, Typography } from "antd";
 import React, { useContext } from "react";
 import divider from "../assets/divider.svg";
 import login_bg from "../assets/login_bg.png";
-import { auth_url } from "../data/ServerConstant";
-import { postAPI } from "../data/DataProvider";
+import { auth_url, service_base_url } from "../data/ServerConstant";
+import { getAPI, postAPI } from "../data/DataProvider";
 import { useNavigate } from "react-router-dom";
 import { AppContext } from "../context/AppContext";
 
@@ -20,12 +20,12 @@ const Login = () => {
   const abortController = new AbortController();
   const [form] = Form.useForm();
   const navigate = useNavigate();
-  const { setToken } = useContext(AppContext);
+  const { token, setToken, loggedInUser } = useContext(AppContext);
 
   const onSubmitSend = (values) => {
     console.log("send login = " + JSON.stringify(values));
 
-    const replacedUrl = auth_url + "login";
+    var replacedUrl = auth_url + "login";
 
     const requestBody = {
       userName: values.email,
@@ -34,15 +34,34 @@ const Login = () => {
 
     postAPI(replacedUrl, requestBody, undefined, abortController)
       .then((data) => {
-        console.log("Response received = " + JSON.stringify(data.data));
+        console.log("Response received login = " + JSON.stringify(data.data));
         form.resetFields();
         setToken(data.data.token);
         navigate("/");
+        replacedUrl = service_base_url + "getUserDetails?email=" + values.email;
+        getAPI(replacedUrl, data.data.token, abortController)
+          .then((data) => {
+            console.log(
+              "Response received getUserDetails = " + JSON.stringify(data.data)
+            );
+
+            const lu = data.data.userDetails;
+            loggedInUser.current = {
+              userType: data.data.userType,
+              ...lu,
+            };
+
+            navigate("/");
+          })
+          .catch((error) => {
+            console.log("Error received = " + error);
+          });
       })
       .catch((error) => {
         console.log("Error received = " + error);
       });
   };
+
   const onFinishFailed = (errorInfo) => {
     console.log("Failed:", errorInfo);
   };

@@ -13,9 +13,10 @@ import { createStyles } from "antd-style";
 import { runes } from "runes2";
 import ConversationListComponent from "./ConversationListComponent";
 import { communication_url } from "../data/ServerConstant";
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { getAPI, postAPI } from "../data/DataProvider";
 import { dateFormats, formatDate } from "../utils/dateFormatHandler";
+import { AppContext } from "../context/AppContext";
 
 const { Text } = Typography;
 const { TextArea } = Input;
@@ -54,14 +55,14 @@ const initialData = [
 ];
 
 const MessageComponent = () => {
-  const token = ""; //useSelector((state) => state.auth.token);
+  const { token, loggedInUser } = useContext(AppContext);
   const abortController = new AbortController();
   const [data, setData] = useState(initialData);
   const [selectedConversation, setSelectedConversation] = useState({});
   const [conversationData, setConversationData] = useState([]);
   const [conversationLoading, setConversationLoading] = useState(false);
   const [form] = Form.useForm();
-  const myUserId = 1;
+  const myUserId = loggedInUser.current.id;
 
   const { styles } = useStyle();
 
