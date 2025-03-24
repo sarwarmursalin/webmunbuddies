@@ -1,9 +1,11 @@
 import { Button, Flex, Form, Input, Typography } from "antd";
-import React from "react";
+import React, { useContext } from "react";
 import divider from "../assets/divider.svg";
 import login_bg from "../assets/login_bg.png";
 import { auth_url } from "../data/ServerConstant";
 import { postAPI } from "../data/DataProvider";
+import { useNavigate } from "react-router-dom";
+import { AppContext } from "../context/AppContext";
 
 const { Title, Text } = Typography;
 
@@ -17,6 +19,8 @@ const login_bg_style = {
 const Login = () => {
   const abortController = new AbortController();
   const [form] = Form.useForm();
+  const navigate = useNavigate();
+  const { setToken } = useContext(AppContext);
 
   const onSubmitSend = (values) => {
     console.log("send login = " + JSON.stringify(values));
@@ -32,7 +36,8 @@ const Login = () => {
       .then((data) => {
         console.log("Response received = " + JSON.stringify(data.data));
         form.resetFields();
-        //loadConversation(selectedConversation);
+        setToken(data.data.token);
+        navigate("/");
       })
       .catch((error) => {
         console.log("Error received = " + error);
