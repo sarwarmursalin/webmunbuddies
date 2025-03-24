@@ -95,7 +95,7 @@ const AllJobsListComponent = () => {
             <Flex style={{ marginRight: 10 }} align="center" vertical={false}>
               <div style={{ marginRight: 10 }}>{item.budgetType}</div>
               <img style={{ marginRight: 10 }} src={divider}></img>
-              <a style={{ marginRight: 10 }}>Message</a>
+              <a style={{ marginRight: 10 }}onClick={() => navigate(`/messages`)}> Message</a>
               <img style={{ marginRight: 10 }} src={divider}></img>
               {/* Use navigate to go to the route for details */}
               <a style={{ marginRight: 10 }} onClick={() => navigate(`/taskdetails/${item.id}`)}> Details</a>
