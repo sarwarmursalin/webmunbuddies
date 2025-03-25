@@ -51,7 +51,7 @@ const AllJobsListComponent = () => {
   }, []);
 
   return (
-    <Flex vertical={true} style={{ width: "100%", margin: 20 }}>
+    <Flex vertical={true} style={{ width: "100%" }}>
       <div
         style={{
           paddingTop: 20,

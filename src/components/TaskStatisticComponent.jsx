@@ -5,7 +5,7 @@ import inprogress from "../assets/inprogress.svg";
 
 const TaskStatisticComponent = () => {
   return (
-    <Row gutter={16} style={{ width: "100%", margin: 20 }}>
+    <Row gutter={16} style={{ width: "100%" }}>
       <Col span={6}>
         <Card variant="borderless">
           <Statistic

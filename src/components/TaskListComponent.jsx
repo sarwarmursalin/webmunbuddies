@@ -123,7 +123,7 @@ const TaskListComponent = () => {
   // }));
 
   return (
-    <Flex vertical={true} style={{ margin: 20 }}>
+    <Flex vertical={true}>
       <div
         style={{
           paddingTop: 20,

@@ -27,19 +27,19 @@ const Dashboard = () => {
   return (
     <Flex vertical={true}>
       <LogoBrandComponent />
-      <Flex vertical={false} style={{ height: "100%", background: "#f8f8f8" }}>
+      <Flex vertical={false} style={{ background: "#f8f8f8" }}>
         <LeftMenuComponent />
-        <Flex vertical={true}>
+        <Flex vertical={true} style={{ margin: 20 }} gap={"large"}>
           <TaskStatisticComponent />
-          <Flex vertical={false}>
-            <Flex vertical={true}>
+          <Flex vertical={false} gap={"large"}>
+            <Flex vertical={true} gap={"large"} style={{ width: "100%" }}>
               <AllJobsListComponent></AllJobsListComponent>
               <TaskListComponent></TaskListComponent>
             </Flex>
-            <Flex vertical={true}>
+            {/* <Flex vertical={true} style={{ width: "20%" }}>
               <MilestoneComponent></MilestoneComponent>
               <InboxListComponent></InboxListComponent>
-            </Flex>
+            </Flex> */}
           </Flex>
         </Flex>
       </Flex>
