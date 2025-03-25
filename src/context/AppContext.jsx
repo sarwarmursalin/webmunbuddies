@@ -7,7 +7,7 @@ const AppContextProvider = (props) => {
   const loggedInUser = useRef(undefined);
 
   const value = {
-    token,
+    token: "",
     setToken,
     loggedInUser,
   };
