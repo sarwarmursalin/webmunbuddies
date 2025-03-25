@@ -13,7 +13,7 @@ import { AppContext } from "../context/AppContext";
 const initialData = {
   id: 1,
   title: "Looking for welder",
-  description:
+  details:
     "Ant Design, a design language for background applications, is refined by Ant UED Team.",
   budget: "$500",
   budgetType: "Fixed Term",
@@ -33,7 +33,7 @@ const TaskDetailsComponent = () => {
   const [data, setData] = useState(initialData); // State to hold job details
 
   useEffect(() => {
-    const replacedUrl = service_base_url + "getServiceRequestDetails?id=" + id;
+    const replacedUrl = service_base_url + "getServiceRequest?id=" + id;
     getAPI(replacedUrl, token, abortController)
       .then((data) => {
         console.log("Response received = " + JSON.stringify(data.data));
@@ -42,10 +42,10 @@ const TaskDetailsComponent = () => {
         // Transform the API response into the expected structure
         const transformedData = {
           id: data.data.id,
-          title: data.data.details || "No Title", // Use "details" as the title
-          description: data.data.details || "No Description", // Use "details" as the description
+          title: data.data.title || "No Title", // Use "details" as the title
+          details: data.data.serviceDetails?.details || "No Description", // Use "details" as the description
           budget: data.data.budget || "$0", // Default budget
-          budgetType: data.data.budgetType || "Fixed Term", // Default budget type
+          budgetType: data.data.budgetType?.budgetType || "Fixed Term", // Default budget type
           duration: data.data.duration || "N/A", // Default duration
           location: data.data.location || "N/A", // Default location
           skillsRequired: data.data.skillsRequired || "N/A", // Default skills
@@ -92,7 +92,7 @@ const TaskDetailsComponent = () => {
         <Text style={{ fontWeight: "bold", fontSize: 20 }}>
           Job Description
         </Text>
-        <Text style={{ marginTop: 20 }}>{data.description}</Text>
+        <Text style={{ marginTop: 20 }}>{data.details}</Text>
         <Flex
           vertical={false}
           justify="space-between"
@@ -108,7 +108,7 @@ const TaskDetailsComponent = () => {
           </Flex>
           <Flex vertical={true} style={{ padding: 20, background: "#f8f8f8" }}>
             <Text>Budget</Text>
-            <Text>{data.budget}</Text>
+            <Text>${data.budget}</Text>
           </Flex>
           <Flex vertical={true} style={{ padding: 20, background: "#f8f8f8" }}>
             <Text>Skills Required</Text>
