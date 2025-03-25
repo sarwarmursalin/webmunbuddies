@@ -111,15 +111,16 @@ const TaskListComponent = () => {
     },
   ];
 
-  const dataSource = Array.from({
-    length: 100,
-  }).map((_, i) => ({
-    key: i,
-    title: `Edward King ${i}`,
-    start_date: new Date(),
-    end_date: new Date(),
-    status: "Success",
-  }));
+  const dataSource = [];
+  // Array.from({
+  //   length: 100,
+  // }).map((_, i) => ({
+  //   key: i,
+  //   title: `Edward King ${i}`,
+  //   start_date: new Date(),
+  //   end_date: new Date(),
+  //   status: "Success",
+  // }));
 
   return (
     <Flex vertical={true} style={{ margin: 20 }}>

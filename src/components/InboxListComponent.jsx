@@ -6,20 +6,21 @@ import { Avatar, Flex, List } from "antd";
 //   { title: "Dusty_098", description: "Hi, Are you there?" },
 // ];
 
-const data = [
-  {
-    title: "Raxor_Den",
-    description: "Thank you! Great Service.",
-  },
-  {
-    title: "John_wells007",
-    description: "When should i get update?",
-  },
-  {
-    title: "Dusty_098",
-    description: "Hi, Are you there?",
-  },
-];
+const data = [];
+// [
+//   {
+//     title: "Raxor_Den",
+//     description: "Thank you! Great Service.",
+//   },
+//   {
+//     title: "John_wells007",
+//     description: "When should i get update?",
+//   },
+//   {
+//     title: "Dusty_098",
+//     description: "Hi, Are you there?",
+//   },
+// ];
 
 const InboxListComponent = () => {
   return (

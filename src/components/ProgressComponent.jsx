@@ -234,7 +234,7 @@ const ProgressComponent = () => {
             maxRows: 10,
           }}
         ></TextArea>
-        <Dragger style={{ marginTop: 40 }}>
+        {/* <Dragger style={{ marginTop: 40 }}>
           <p className="ant-upload-drag-icon">
             <InboxOutlined />
           </p>
@@ -245,8 +245,8 @@ const ProgressComponent = () => {
             Support for a single or bulk upload. Strictly prohibited from
             uploading company data or other banned files.
           </p>
-        </Dragger>
-        <Button type="primary" style={{ marginTop: 60, width: "100%" }}>
+        </Dragger> */}
+        <Button type="primary" style={{ marginTop: 40, width: "100%" }}>
           Update
         </Button>
       </Flex>

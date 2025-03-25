@@ -34,7 +34,7 @@ const initialData = [
 const AllJobsListComponent = () => {
   const { token } = useContext(AppContext);
   const abortController = new AbortController();
-  const [data, setData] = useState(initialData);
+  const [data, setData] = useState([]);
   const navigate = useNavigate(); // Get the navigate function
 
   useEffect(() => {

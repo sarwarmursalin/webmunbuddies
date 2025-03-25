@@ -57,7 +57,7 @@ const initialData = [
 const MessageComponent = () => {
   const { token, loggedInUser } = useContext(AppContext);
   const abortController = new AbortController();
-  const [data, setData] = useState(initialData);
+  const [data, setData] = useState([]);
   const [selectedConversation, setSelectedConversation] = useState({});
   const [conversationData, setConversationData] = useState([]);
   const [conversationLoading, setConversationLoading] = useState(false);
