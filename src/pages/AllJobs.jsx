@@ -22,7 +22,9 @@ const AllJobs = () => {
       <LogoBrandComponent />
       <Flex vertical={false} style={{ background: "#f8f8f8" }}>
         <LeftMenuComponent />
-        <AllJobsListComponent></AllJobsListComponent>
+        <Flex style={{ width: "100%", margin: 20 }}>
+          <AllJobsListComponent></AllJobsListComponent>
+        </Flex>
       </Flex>
     </Flex>
   );

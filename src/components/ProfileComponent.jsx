@@ -69,15 +69,15 @@ const ProfileComponent = () => {
       <Flex vertical={true} style={{ background: "white", padding: 20 }}>
         <Flex vertical={false} align="center" gap="small">
           <Avatar
-            src={loggedInUser.current.userDetails?.userProfile?.avatar}
+            src={loggedInUser.current?.userDetails?.userProfile?.avatar}
           ></Avatar>
           <Text style={{ marginTop: 2 }}>
-            {loggedInUser.current.userDetails.fullName}
+            {loggedInUser.current?.userDetails?.fullName}
           </Text>
           <Button
             style={{
               background:
-                loggedInUser.current.userType === "Tasker"
+                loggedInUser.current?.userType === "Tasker"
                   ? "#FF7A45"
                   : "green",
               color: "white",
@@ -117,7 +117,7 @@ const ProfileComponent = () => {
               >
                 <Text disabled={!editProfile}>Full Name</Text>
                 <Input
-                  value={loggedInUser.current.userDetails.fullName}
+                  value={loggedInUser.current?.userDetails?.fullName}
                   disabled={!editProfile}
                 ></Input>
               </Form.Item>
@@ -133,7 +133,7 @@ const ProfileComponent = () => {
                 <Text disabled={!editProfile}>Phone number</Text>
                 <Input
                   disabled={!editProfile}
-                  value={loggedInUser.current.user.cellphoneNumber}
+                  value={loggedInUser.current?.user?.cellphoneNumber}
                 />
               </Form.Item>
               <Form.Item
@@ -152,7 +152,7 @@ const ProfileComponent = () => {
                     style={{ width: 200 }}
                     options={["Fixed Rate", "Hourly Rate"]}
                     defaultValue={
-                      loggedInUser.current.userDetails?.userProfile?.budgetType
+                      loggedInUser.current?.userDetails?.userProfile?.budgetType
                         ?.budgetType
                     }
                   />
@@ -170,7 +170,7 @@ const ProfileComponent = () => {
                 <Flex vertical={true}>
                   <Text style={{ fontWeight: "bold" }}>Expert for service</Text>
                   <Flex gap="4px 0" wrap style={{ marginTop: 10 }}>
-                    {loggedInUser.current.userDetails.userProfile.providedServiceCategory
+                    {loggedInUser.current?.userDetails?.userProfile?.providedServiceCategory
                       ?.split("|")
                       .map((item, index) => (
                         <Tag key={item + "" + index} bordered={false}>
@@ -261,7 +261,7 @@ const ProfileComponent = () => {
                 <Text disabled={!editProfile}>Email</Text>
                 <Input
                   disabled={!editProfile}
-                  value={loggedInUser.current.user.email}
+                  value={loggedInUser.current?.user?.email}
                 />
               </Form.Item>
               <Form.Item
@@ -275,7 +275,9 @@ const ProfileComponent = () => {
               >
                 <Text disabled={!editProfile}>Address</Text>
                 <Input
-                  value={loggedInUser.current.userDetails.taskerProfile.address}
+                  value={
+                    loggedInUser.current?.userDetails?.taskerProfile?.address
+                  }
                   disabled={!editProfile}
                 />
               </Form.Item>
@@ -290,7 +292,9 @@ const ProfileComponent = () => {
               >
                 <Text disabled={!editProfile}>Rate</Text>
                 <Input
-                  value={loggedInUser.current.userDetails.taskerProfile.payRate}
+                  value={
+                    loggedInUser.current?.userDetails?.taskerProfile?.payRate
+                  }
                   disabled={!editProfile}
                 />
               </Form.Item>

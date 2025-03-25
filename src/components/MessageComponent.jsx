@@ -104,7 +104,7 @@ const MessageComponent = () => {
     const replacedUrl =
       communication_url +
       "getConversation?userId=" +
-      loggedInUser.current.id +
+      loggedInUser.current?.id +
       "&offset=" +
       0 +
       "&count=" +
@@ -225,7 +225,7 @@ const MessageComponent = () => {
         <div style={{ height: 2 }}></div>
         <ConversationListComponent
           conversationData={conversationData}
-          myUserId={loggedInUser.current.id}
+          myUserId={loggedInUser.current?.id}
           loading={conversationLoading}
         ></ConversationListComponent>
         <Form onFinish={onSubmitSend} form={form}>
