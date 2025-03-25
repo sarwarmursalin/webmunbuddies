@@ -8,10 +8,14 @@ import {
   Form,
   Input,
   Row,
+  Segmented,
+  Switch,
   Tag,
   Typography,
   Upload,
 } from "antd";
+import { useContext, useState } from "react";
+import { AppContext } from "../context/AppContext";
 
 const { Text } = Typography;
 
@@ -21,32 +25,13 @@ const { Text } = Typography;
 //   { title: "Dusty_098", description: "Hi, Are you there?" },
 // ];
 
-const data = [
-  {
-    title: "Looking for welder",
-    description:
-      "Ant Design, a design language for background applications, is refined by Ant UED Team.",
-    budget: "500$",
-    paymentType: "Fixed Term",
-  },
-  {
-    title: "Looking for technician",
-    description:
-      "Ant Design, a design language for background applications, is refined by Ant UED Team.",
-    budget: "1500$",
-    paymentType: "Fixed Term",
-  },
-  {
-    title: "Looking for plumber",
-    description:
-      "Ant Design, a design language for background applications, is refined by Ant UED Team.",
-    budget: "25$/hr",
-    paymentType: "Hourly",
-  },
-];
-
 const ProfileComponent = () => {
-  function onEditProfileClicked(e) {}
+  const { loggedInUser } = useContext(AppContext);
+  const [editProfile, setEditProfile] = useState(false);
+
+  function onEditProfileClicked(e) {
+    setEditProfile(!editProfile);
+  }
 
   const onFinish = (values) => {
     console.log("Success:", values);
@@ -54,6 +39,8 @@ const ProfileComponent = () => {
   const onFinishFailed = (errorInfo) => {
     console.log("Failed:", errorInfo);
   };
+
+  console.log("loggedInUser = ", loggedInUser.current);
 
   return (
     <Flex vertical={true} style={{ width: "100%", margin: 20 }}>
@@ -70,22 +57,40 @@ const ProfileComponent = () => {
         }}
       >
         <Text style={{ fontWeight: "bold" }}>Profile</Text>
-        <a href="#" onClick={onEditProfileClicked}>
-          Edit profile
+        <a
+          href="#"
+          onClick={onEditProfileClicked}
+          style={{ color: !editProfile ? "blue" : "red" }}
+        >
+          {!editProfile ? "Edit profile" : "Cancel edit profile"}
         </a>
       </Flex>
       <div style={{ height: 2, background: "#f8f8f8" }}></div>
       <Flex vertical={true} style={{ background: "white", padding: 20 }}>
         <Flex vertical={false} align="center" gap="small">
-          <Avatar></Avatar>
-          <Text>Will Doe</Text>
-          <Button style={{ background: "#FF7A45" }}>Tasker</Button>
+          <Avatar
+            src={loggedInUser.current.userDetails?.userProfile?.avatar}
+          ></Avatar>
+          <Text style={{ marginTop: 2 }}>
+            {loggedInUser.current.userDetails.fullName}
+          </Text>
+          <Button
+            style={{
+              background:
+                loggedInUser.current.userType === "Tasker"
+                  ? "#FF7A45"
+                  : "green",
+              color: "white",
+            }}
+          >
+            Tasker
+          </Button>
         </Flex>
-        <Upload>
+        {/* <Upload>
           <Button icon={<UploadOutlined />} style={{ marginTop: 20 }}>
             Click to Upload
           </Button>
-        </Upload>
+        </Upload> */}
         <Form
           name="basic"
           wrapperCol={{
@@ -102,7 +107,7 @@ const ProfileComponent = () => {
           <Flex vertical={false} style={{ marginTop: 50 }}>
             <Flex vertical={true} style={{ width: "100%" }}>
               <Form.Item
-                name="firstname"
+                name="fullname"
                 rules={[
                   {
                     required: true,
@@ -110,8 +115,11 @@ const ProfileComponent = () => {
                   },
                 ]}
               >
-                <Text>First Name</Text>
-                <Input />
+                <Text disabled={!editProfile}>Full Name</Text>
+                <Input
+                  value={loggedInUser.current.userDetails.fullName}
+                  disabled={!editProfile}
+                ></Input>
               </Form.Item>
               <Form.Item
                 name="phonenumber"
@@ -122,22 +130,65 @@ const ProfileComponent = () => {
                   },
                 ]}
               >
-                <Text>Phone number</Text>
-                <Input />
+                <Text disabled={!editProfile}>Phone number</Text>
+                <Input
+                  disabled={!editProfile}
+                  value={loggedInUser.current.user.cellphoneNumber}
+                />
               </Form.Item>
               <Form.Item
-                name="address"
+                name="ratetype"
                 rules={[
                   {
                     required: true,
-                    message: "Please input address",
+                    message: "Please input rate type",
                   },
                 ]}
               >
-                <Text>Address</Text>
-                <Input />
+                <Flex vertical={true}>
+                  <Text disabled={!editProfile}>Rate Type</Text>
+                  <Segmented
+                    disabled={!editProfile}
+                    style={{ width: 200 }}
+                    options={["Fixed Rate", "Hourly Rate"]}
+                    defaultValue={
+                      loggedInUser.current.userDetails?.userProfile?.budgetType
+                        ?.budgetType
+                    }
+                  />
+                </Flex>
               </Form.Item>
               <Form.Item
+                name="addservice"
+                rules={[
+                  {
+                    required: true,
+                    message: "Please input service to add",
+                  },
+                ]}
+              >
+                <Flex vertical={true}>
+                  <Text style={{ fontWeight: "bold" }}>Expert for service</Text>
+                  <Flex gap="4px 0" wrap style={{ marginTop: 10 }}>
+                    {loggedInUser.current.userDetails.userProfile.providedServiceCategory
+                      ?.split("|")
+                      .map((item, index) => (
+                        <Tag key={item + "" + index} bordered={false}>
+                          {item}
+                        </Tag>
+                      ))}
+                  </Flex>
+                  <Input style={{ marginTop: 10 }} hidden={true} />
+                  <Button
+                    type="primary"
+                    style={{ marginTop: 20 }}
+                    hidden={true}
+                  >
+                    Add
+                  </Button>
+                </Flex>
+              </Form.Item>
+              {/* <Form.Item
                 name="myavailability"
                 rules={[
                   {
@@ -183,10 +234,10 @@ const ProfileComponent = () => {
                     </Row>
                   </Checkbox.Group>
                 </Flex>
-              </Form.Item>
+              </Form.Item> */}
             </Flex>
             <Flex vertical={true} style={{ width: "100%", marginLeft: 80 }}>
-              <Form.Item
+              {/* <Form.Item
                 name="lastname"
                 rules={[
                   {
@@ -197,7 +248,7 @@ const ProfileComponent = () => {
               >
                 <Text>Last Name</Text>
                 <Input />
-              </Form.Item>
+              </Form.Item> */}
               <Form.Item
                 name="email"
                 rules={[
@@ -207,11 +258,29 @@ const ProfileComponent = () => {
                   },
                 ]}
               >
-                <Text>Email</Text>
-                <Input />
+                <Text disabled={!editProfile}>Email</Text>
+                <Input
+                  disabled={!editProfile}
+                  value={loggedInUser.current.user.email}
+                />
               </Form.Item>
               <Form.Item
-                name="hourlyrate"
+                name="address"
+                rules={[
+                  {
+                    required: true,
+                    message: "Please input address",
+                  },
+                ]}
+              >
+                <Text disabled={!editProfile}>Address</Text>
+                <Input
+                  value={loggedInUser.current.userDetails.taskerProfile.address}
+                  disabled={!editProfile}
+                />
+              </Form.Item>
+              <Form.Item
+                name="rate"
                 rules={[
                   {
                     required: true,
@@ -219,40 +288,19 @@ const ProfileComponent = () => {
                   },
                 ]}
               >
-                <Text>Hourly rate</Text>
-                <Input />
-              </Form.Item>
-              <Form.Item
-                name="addservice"
-                rules={[
-                  {
-                    required: true,
-                    message: "Please input service to add",
-                  },
-                ]}
-              >
-                <Flex vertical={true}>
-                  <Text style={{ fontWeight: "bold" }}>Add your service</Text>
-                  <Input style={{ marginTop: 10 }} />
-                  <Button type="primary" style={{ marginTop: 20 }}>
-                    Add
-                  </Button>
-                  <Flex gap="4px 0" wrap style={{ marginTop: 10 }}>
-                    <Tag bordered={false} closable>
-                      Welding
-                    </Tag>
-                    <Tag bordered={false} closable>
-                      Plumbing
-                    </Tag>
-                    <Tag bordered={false} closable>
-                      Repairing
-                    </Tag>
-                  </Flex>
-                </Flex>
+                <Text disabled={!editProfile}>Rate</Text>
+                <Input
+                  value={loggedInUser.current.userDetails.taskerProfile.payRate}
+                  disabled={!editProfile}
+                />
               </Form.Item>
             </Flex>
           </Flex>
-          <Button type="primary" style={{ marginTop: 20, width: "100%" }}>
+          <Button
+            type="primary"
+            style={{ marginTop: 20, width: "100%" }}
+            hidden={true}
+          >
             Save profile
           </Button>
         </Form>

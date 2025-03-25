@@ -48,7 +48,8 @@ const Login = () => {
             const lu = data.data.userDetails;
             loggedInUser.current = {
               userType: data.data.userType,
-              ...lu,
+              userDetails: lu,
+              user: data.data.user,
             };
 
             navigate("/");
