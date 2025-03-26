@@ -1,0 +1,31 @@
+import { Flex } from "antd";
+import React, { useContext, useEffect } from "react";
+import LogoBrandComponent from "../components/LogoBrandComponent";
+import LeftMenuComponent from "../components/LeftMenuComponent";
+import ProfileComponent from "../components/ProfileComponent";
+import { AppContext } from "../context/AppContext";
+import { useNavigate } from "react-router-dom";
+
+const ProfilePage = () => {
+  const { token } = useContext(AppContext);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    console.log("token in dashboard = " + token);
+    if (token === undefined) {
+      navigate("/login");
+    }
+  }, []);
+
+  return (
+    <Flex vertical={true}>
+      <LogoBrandComponent />
+      <Flex vertical={false} style={{ background: "#f8f8f8" }}>
+        <LeftMenuComponent />
+        <ProfileComponent></ProfileComponent>
+      </Flex>
+    </Flex>
+  );
+};
+
+export default ProfilePage;
